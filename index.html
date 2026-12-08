@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Birthday Surprise for Daniya ❤️</title>
+<style>
+:root {
+  --wine:#4c142e;
+  --rose:#f5b5c8;
+  --pink:#ffdce6;
+  --cream:#fff8f8;
+}
+* { box-sizing:border-box; }
+html,body {
+  width:100%;
+  height:100%;
+  margin:0;
+  overflow:hidden;
+}
+body {
+  background:radial-gradient(ellipse at top,#6c2344,#1b0c18 70%);
+  color:var(--cream);
+  font-family:Georgia,serif;
+}
+button {
+  border:0;
+  border-radius:30px;
+  padding:14px 24px;
+  background:linear-gradient(135deg,#ffe2ea,#ee9eb7);
+  color:#54182f;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 8px 24px #0004;
+}
+button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+.screen {
+  width:100%;
+  height:100vh;
+  height:100svh;
+  min-height:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:clamp(10px,2.5vh,24px) clamp(12px,3vw,24px);
+  overflow-x:hidden;
+  overflow-y:auto;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.screen::-webkit-scrollbar,
+body::-webkit-scrollbar,
+html::-webkit-scrollbar {
+  display:none;
+  width:0;
+  height:0;
+}
+.screen.active { display:flex; }
+.panel {
+  width:min(850px,100%);
+  margin:auto;
+  max-height:100%;
+}
+.kicker {
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  font:12px Arial;
+  color:#f8b8cc;
+}
+h1 {
+  font-size:clamp(34px,7.5vw,72px);
+  font-weight:400;
+  color:#ffe0e9;
+  line-height:1.03;
+  margin:clamp(8px,1.5vh,18px) 0;
+}
+h2 {
+  font-size:clamp(27px,5vw,46px);
+  font-weight:400;
+  color:#ffdce6;
+  margin:8px 0 12px;
+}
+p { line-height:1.45; }
+.sub {
+  font-size:clamp(14px,2.2vh,18px);
+  color:#f6cfda;
+  max-width:620px;
+  margin:0 auto 14px;
+}
+.cake {
+  font-size:clamp(64px,12vh,96px);
+  filter:drop-shadow(0 10px 25px #ff9ab755);
+  margin:4px;
+}
+.candles {
+  font-size:24px;
+  letter-spacing:8px;
+  color:#ffe3a8;
+}
+.hint {
+  font:13px Arial;
+  color:#e9b9c8;
+  margin-top:15px;
+}
+.balloon-area {
+  display:flex;
+  justify-content:center;
+  gap:clamp(6px,2vw,18px);
+  flex-wrap:wrap;
+  margin:clamp(12px,2.5vh,24px) auto;
+  max-width:700px;
+}
+.balloon {
+  width:clamp(48px,10vw,88px);
+  height:clamp(66px,14vh,112px);
+  border-radius:50% 50% 45% 45%;
+  border:1px solid #ffffff77;
+  box-shadow:inset -10px -8px 18px #54132c44,0 10px 20px #0003;
+  color:#fff;
+  font-size:28px;
+  position:relative;
+  animation:float 2.6s ease-in-out infinite;
+  cursor:pointer;
+}
+.balloon:after {
+  content:"";
+  position:absolute;
+  bottom:-18px;
+  left:50%;
+  height:22px;
+  border-left:1px solid #ffd4e2;
+}
+.balloon:nth-child(3n+1) {
+  background:linear-gradient(140deg,#ffb2cb,#c53d72);
+}
+.balloon:nth-child(3n+2) {
+  background:linear-gradient(140deg,#e6a7d7,#9d4b8d);
+  animation-delay:.4s;
+}
+.balloon:nth-child(3n) {
+  background:linear-gradient(140deg,#ffc9a6,#c45b66);
+  animation-delay:.8s;
+}
+@keyframes float {
+  50% { transform:translateY(-12px); }
+}
+.balloon.popped {
+  visibility:hidden;
+  pointer-events:none;
+}
+.pop-reveal {
+  min-height:0;
+  max-width:560px;
+  margin:10px auto 14px;
+  padding:10px 14px;
+  border:1px solid #e99ab8;
+  border-radius:18px;
+  background:linear-gradient(135deg,#6a2346aa,#a33d6155);
+  color:#ffe5ed;
+  font-size:clamp(14px,2vh,17px);
+  line-height:1.5;
+  box-shadow:0 8px 25px #0003;
+  transition:all .25s;
+}
+.pop-reveal.pop-in {
+  animation:popReveal .45s ease;
+}
+@keyframes popReveal {
+  0% { transform:scale(.8);opacity:.25; }
+  70% { transform:scale(1.04); }
+  100% { transform:scale(1);opacity:1; }
+}
+#balloonPrev:disabled,
+#prevMem:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+.progress {
+  font:13px Arial;
+  color:#f3b8ca;
+  margin:6px;
+}
+.memory-wrap {
+  display:grid;
+  grid-template-columns:1fr;
+  justify-items:center;
+  gap:8px;
+}
+.memory {
+  display:none;
+  background:#fff8f6;
+  color:#63213a;
+  padding:8px 8px 10px;
+  max-width:min(340px,88vw);
+  width:100%;
+  box-shadow:0 16px 40px #0005;
+  transform:rotate(-1deg);
+}
+.memory.show {
+  display:block;
+  animation:reveal .6s ease;
+}
+.memory img {
+  width:100%;
+  height:min(38vh,330px);
+  max-height:38vh;
+  object-fit:contain;
+  background:#f5e8ec;
+  display:block;
+}
+.memory p {
+  margin:6px 4px 0;
+  font-size:clamp(12px,1.8vh,15px);
+}
+@keyframes reveal {
+  from { opacity:0;transform:translateY(20px) rotate(-3deg); }
+  to { opacity:1;transform:translateY(0) rotate(-1deg); }
+}
+.memory-nav {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.envelope {
+  font-size:clamp(65px,12vh,95px);
+  cursor:pointer;
+  filter:drop-shadow(0 12px 25px #0004);
+}
+.letter {
+  display:none;
+  text-align:left;
+  background:#fff7f6;
+  color:#62203a;
+  border-radius:20px;
+  padding:clamp(14px,3vh,28px);
+  line-height:1.55;
+  font-size:clamp(14px,2vh,17px);
+  box-shadow:0 18px 55px #0005;
+  max-height:62vh;
+  overflow-y:auto;
+  scrollbar-width:none;
+}
+.letter::-webkit-scrollbar { display:none; }
+.letter.open {
+  display:block;
+  animation:reveal .8s ease;
+}
+.sign {
+  text-align:right;
+  font-style:italic;
+  font-size:24px;
+  color:#a33d61;
+  margin-top:20px;
+}
+.musicbar {
+  position:fixed;
+  bottom:8px;
+  right:8px;
+  z-index:10;
+}
+.musicbar button {
+  font-size:13px;
+  padding:8px 12px;
+}
+.sparkle {
+  position:fixed;
+  pointer-events:none;
+  z-index:9;
+  animation:rise 5s linear forwards;
+}
+@keyframes rise {
+  to {
+    transform:translateY(-105vh) rotate(35deg);
+    opacity:0;
+  }
+}
+footer {
+  font:12px Arial;
+  color:#dbaabb;
+  margin-top:12px;
+}
+@media(max-height:650px) {
+  .kicker { font-size:10px; }
+  .sub { margin-bottom:8px; }
+  .balloon-area { margin:8px auto; }
+  .memory img {
+    height:32vh;
+    max-height:32vh;
+  }
+  .musicbar { bottom:5px;right:5px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="musicbar">
+  <button id="musicBtn">♫ Play our song</button>
+</div>
+
+<section class="screen active" id="s1">
+  <div class="panel">
+    <div class="kicker">A little surprise, just for you</div>
+    <h1>My Chota Don <br>has a birthday… 🥳</h1>
+    <p class="sub">
+      Daniya, this little celebration was made with love just for you.
+      Ready?
+    </p>
+    <button onclick="startSurprise()">Tap to begin ❤️</button>
+    <footer>From Sohail, with love</footer>
+  </div>
+</section>
+
+<section class="screen" id="s2">
+  <div class="panel">
+    <div class="kicker">First, Thanks to allah for the day</div>
+    <h1>Happy Birthday<br>Daniya! 💖</h1>
+    <div class="cake">🎂</div>
+    <div class="candles">🕯️ 🕯️ 🕯️</div>
+    <p class="sub">
+      Close your eyes, make your wish my Cutieeeee 😘 and tap the button when
+      you're ready to celebrate🥳.
+    </p>
+    <button onclick="go('s3')">I've made my wish ✨</button>
+  </div>
+</section>
+
+<section class="screen" id="s3">
+  <div class="panel">
+    <div class="kicker">A little birthday game</div>
+    <h2>Pop your birthday balloons!</h2>
+    <p class="sub">Tap every balloon to reveal the next surprise.</p>
+
+    <div class="balloon-area" id="balloons">
+      <button class="balloon" aria-label="Pop balloon 1" onclick="pop(this)">♥</button>
+      <button class="balloon" aria-label="Pop balloon 2" onclick="pop(this)">♥</button>
+      <button class="balloon" aria-label="Pop balloon 3" onclick="pop(this)">♥</button>
+      <button class="balloon" aria-label="Pop balloon 4" onclick="pop(this)">♥</button>
+      <button class="balloon" aria-label="Pop balloon 5" onclick="pop(this)">♥</button>
+      <button class="balloon" aria-label="Pop balloon 6" onclick="pop(this)">♥</button>
+      <button class="balloon" aria-label="Pop balloon 7" onclick="pop(this)">♥</button>
+      <button class="balloon" aria-label="Pop balloon 8" onclick="pop(this)">♥</button>
+    </div>
+
+    <p class="hint" id="popHint">0 of 8 popped</p>
+
+    <div id="balloonReveal" class="pop-reveal" aria-live="polite">
+      Pop a balloon to reveal a little message 💗
+    </div>
+
+    <button id="balloonPrev" onclick="previousBalloonMessage()" disabled>
+      ← Previous message
+    </button>
+
+    <button id="balloonNext" disabled onclick="go('s4')">
+      See our memories →
+    </button>
+  </div>
+</section>
+
+<section class="screen" id="s4">
+  <div class="panel">
+    <div class="kicker">Little moments, big memories</div>
+    <h2>Our memories ❤️</h2>
+    <p class="sub">
+      Every photo has a story. Here's a little collection of moments I want
+      you to keep close.
+    </p>
+
+    <div class="progress" id="memCount">Memory 1 of 13</div>
+
+    <div class="memory-wrap">
+      <article class="memory">
+        <img src="01_photo_2026-12-02_17-56-44.jpg" alt="Daniya memory 1">
+        <p>One of the favorite Picture of mine every time we had anything i used to watch this photo of yours.</p>
+      </article>
+      <article class="memory">
+        <img src="02_photo_2026-12-08_17-21-25.jpg" alt="Daniya memory 2">
+        <p>Daniya ke sawaal😜</p>
+      </article>
+      <article class="memory">
+        <img src="03_photo_2026-12-02_17-57-05.jpg" alt="Daniya memory 3">
+        <p>Some memories feel like little pieces of forever.</p>
+      </article>
+      <article class="memory">
+        <img src="04_photo_2026-12-08_17-36-50.jpg" alt="Daniya memory 4">
+        <p>Everything aside your smile is my favourite.(ufffff🫠)</p>
+      </article>
+      <article class="memory">
+        <img src="05_photo_2026-12-02_17-57-09.jpg" alt="Daniya memory 5">
+        <p>A moment worth keeping close to our heart.</p>
+      </article>
+      <article class="memory">
+        <img src="06_photo_2026-12-02_17-56-54.jpg" alt="Daniya memory 6">
+        <p>our first meet/date and that day you were looking mashaallah mashaallah......</p>
+      </article>
+      <article class="memory">
+        <img src="07_photo_2026-12-08_17-56-13.jpg" alt="Daniya memory 7">
+        <p>Your happiness is my favourite view.</p>
+      </article>
+      <article class="memory">
+        <img src="08_photo_2026-12-02_17-57-00.jpg" alt="Daniya memory 8">
+        <p>A little glimpse of my cutieeeeeee.</p>
+      </article>
+      <article class="memory">
+        <img src="09_photo_2026-12-08_17-55-59.jpg" alt="Daniya memory 9">
+        <p>A day filled with love and beautiful memories and many for to come</p>
+      </article>
+      <article class="memory">
+        <img src="10_photo_2026-12-08_17-55-56.jpg" alt="Daniya memory 10">
+        <p>The beginning of forever memories.look at ussss...</p>
+      </article>
+      <article class="memory">
+        <img src="11_photo_2026-12-02_17-57-21.jpg" alt="Daniya memory 11">
+        <p>A smile I could never get tired of.</p>
+      </article>
+      <article class="memory">
+        <img src="12_photo_2026-12-02_17-57-19.jpg" alt="Daniya memory 12">
+        <p>Two hearts, countless memories And still, my favourite story is us.</p>
+      </article>
+      <article class="memory">
+        <img src="13_daniya_photo_collage.jpg" alt="Daniya memory 13">
+        <p>All my favorite clicks of your my cutieee babyyyy & once again Happpppppyyyy Birthday......💝💝</p>
+      </article>
+    </div>
+
+    <div class="memory-nav">
+      <button id="prevMem" onclick="previousMemory()" disabled>
+        ← Previous memory
+      </button>
+      <button id="nextMem" onclick="nextMemory()">Next memory →</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="s5">
+  <div class="panel">
+    <div class="kicker">One last surprise</div>
+    <h2>A letter, just for you</h2>
+    <p class="sub">
+      There's something I wanted to say. Tap the envelope to open it.
+    </p>
+
+    <div class="envelope" onclick="openLetter()" role="button" aria-label="Open letter">
+      💌
+    </div>
+
+    <div class="letter" id="letter">
+      My dearest my cutest my sexiext my everything my Daniya,<br><br>
+      Happyyyyyyyy Birthdayyyyyyyyyy to my cutieeeeeeee! ❤️ I hope this year and forever brings you endless reasons to smile, peaceful days, beautiful surprises, and all the happiness in life and inshallah i will be the reason.<br><br>
+      All the little moments such as meeting in cafes, mall, bike ride, food, auto, cabs,walk everything i thank god that i did it with my cuttie, the memories we made,baate jaise humne kiye hai etc etc....
+      and the feeliing of being loved from the most prettiest, warmth you bring into my world.
+      These photos are only a few snapshots of new beginnings of forever.
+      the moments I treasure most are the ones words can never fully describe.<br><br>
+      May you always feel loved, appreciated, and celebrated not only today but your entire life.
+      Keep smiling, because your smile makes everything Happier.
+
+      <div class="sign">With all my love,<br>Sohail ❤️</div>
+    </div>
+
+    <p id="letterEnd" class="hint"></p>
+  </div>
+</section>
+
+<script src="demooo.js"></script>
+</body>
+</html>
